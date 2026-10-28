@@ -49,8 +49,10 @@
 
 [data-component="tab-panel"] [data-tab-contents] {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 2rem;
+  min-width: 0;
 }
 
 [data-component="tab-panel"] [data-tab-content] {
@@ -75,6 +77,7 @@
 }
 
 [data-component="tab-panel"] [data-nav-arrows] button {
+  position: relative;
   align-items: center;
   background-color: white;
   border: 1px solid var(--color-light-gray);
@@ -85,4 +88,11 @@
   height: 2rem;
   justify-content: center;
   width: 2rem;
+}
+
+/* Invisible padding: the 2rem circle keeps its look, the tap area reaches 44px. */
+[data-component="tab-panel"] [data-nav-arrows] button::after {
+  content: "";
+  inset: -4px;
+  position: absolute;
 }

@@ -21,8 +21,19 @@ class TabPanel {
       tab.addEventListener('click', () => {
         this.selectTab(i)
       })
+
+      // WAI-ARIA tabs: arrows move between tabs, Home/End jump to the ends.
+      tab.addEventListener('keydown', (e) => {
+        const last = this.tabs.length - 1
+        const next = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[e.key]
+        if (next === undefined) return
+        e.preventDefault()
+        this.selectTab(next)
+        this.tabs[next].focus()
+      })
     })
 
+    this.syncTabStops()
     this.backButton.addEventListener('click', () => this.goBack())
     this.nextButton.addEventListener('click', () => this.goForward())
   }
@@ -39,6 +50,13 @@ class TabPanel {
     if (window.innerWidth <= 799) {
       this.element.scrollIntoView({ behavior: 'smooth' })
     }
+
+    this.syncTabStops()
+  }
+
+  // Only the selected tab sits in the Tab order; arrows reach the rest.
+  syncTabStops() {
+    this.tabs.forEach((tab, i) => tab.setAttribute('tabindex', i === this.selectedIndex ? '0' : '-1'))
   }
 
   goBack() {
@@ -110,6 +128,7 @@ const closeHamburgerMenuOnEscape = (e) => {
 const toggleHamburgerMenu = () => {
   hamburgerMenu.classList.toggle('open')
   isHamburgerMenuOpen = hamburgerMenu.classList.contains('open')
+  hamburgerMenuButton.setAttribute('aria-expanded', String(isHamburgerMenuOpen))
 
   if (isHamburgerMenuOpen) {
     document.addEventListener('keydown', closeHamburgerMenuOnEscape)
@@ -145,9 +164,12 @@ const toggleHamburgerMenu = () => {
         toggleHamburgerMenu()
       }
 
-      document.querySelector(this.getAttribute('href')).scrollIntoView({
+      const target = this.getAttribute('href')
+      document.querySelector(target).scrollIntoView({
         behavior: 'smooth',
       })
+      // Keep the address in step so a section can be copied and shared.
+      history.pushState(null, '', target)
     })
   }
 })()
@@ -168,12 +190,12 @@ const toggleHamburgerMenu = () => {
     }
   }
 
-  const showError = () => {
+  const showError = (text = ERROR_MESSAGE) => {
     clearError()
     const error = document.createElement('p')
     error.className = 'contact-error'
     error.setAttribute('role', 'alert')
-    error.textContent = ERROR_MESSAGE
+    error.textContent = text
     form.querySelector('.button').parentNode.after(error)
   }
 
@@ -181,6 +203,14 @@ const toggleHamburgerMenu = () => {
     e.preventDefault()
 
     if (isSubmitting) {
+      return
+    }
+
+    // One-word messages are almost always bots. Ask for more instead of pretending to send,
+    // so a real visitor never gets a false confirmation.
+    const message = document.querySelector('#contact-message').value
+    if (message.trim().split(/\s+/).length < 2) {
+      showError('Please write a little more so I know what you have in mind.')
       return
     }
 
@@ -202,40 +232,30 @@ const toggleHamburgerMenu = () => {
     // Try to send the message
     const name = document.querySelector('#contact-name').value
     const email = document.querySelector('#contact-email').value
-    const message = document.querySelector('#contact-message').value
 
     try {
-      let data, isSpam
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name,
+          email,
+          message,
+        }),
+      })
 
-      // Getting a lot of weird one-word messages from bots
-      if (message.split(' ').length < 2) {
-        isSpam = true
-      }
+      const data = await response.json()
 
-      if (!isSpam) {
-        const response = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            access_key: accessKey,
-            name,
-            email,
-            message,
-          }),
-        })
-
-        data = await response.json()
-      }
-
-      if (isSpam || data.success) {
+      if (response.ok && data.success) {
         // Fix the height of the container
         document.querySelector('#contact').style.height = `${containerHeight}px`
 
         // Replace form with sent notification
         const sent = document.createElement('div')
-        sent.innerHTML = "<p>Thank you for your message! If appropriate, I'll get back to you soon.</p>"
+        sent.innerHTML = "<p>Thanks for reaching out! Your message is on its way, and I'll get back to you soon.</p>"
         form.parentNode.replaceChild(sent, form)
       } else {
         console.error('Error sending email', data.message)
