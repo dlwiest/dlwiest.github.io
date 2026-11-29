@@ -1,10 +1,14 @@
+const prefersReducedMotion = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 class TabPanel {
   constructor(element) {
     this.element = element
     this.tabs = this.element.querySelectorAll('[data-tab]')
     this.contents = this.element.querySelectorAll('[data-tab-content]')
-    this.backButton = this.element.querySelector('[data-nav-arrow-back')
-    this.nextButton = this.element.querySelector('[data-nav-arrow-next')
+    this.backButton = this.element.querySelector('[data-nav-arrow-back]')
+    this.nextButton = this.element.querySelector('[data-nav-arrow-next]')
+    this.counter = this.element.querySelector('[data-tab-counter]')
     this.selectedIndex = 0
 
     this.init()
@@ -15,161 +19,208 @@ class TabPanel {
       if (tab.getAttribute('aria-selected') === 'true') {
         this.selectedIndex = i
       } else {
-        this.contents[i].setAttribute('aria-hidden', 'true')
+        this.contents[i].hidden = true
       }
 
       tab.addEventListener('click', () => {
-        this.selectTab(i)
+        this.selectTab(i, { fromArrow: false })
       })
 
-      // WAI-ARIA tabs: arrows move between tabs, Home/End jump to the ends.
+      // Support both vertical (desktop) and horizontal (mobile) arrow navigation plus Home/End.
       tab.addEventListener('keydown', (e) => {
         const last = this.tabs.length - 1
-        const next = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[e.key]
+        const map = {
+          ArrowRight: i === last ? 0 : i + 1,
+          ArrowDown: i === last ? 0 : i + 1,
+          ArrowLeft: i === 0 ? last : i - 1,
+          ArrowUp: i === 0 ? last : i - 1,
+          Home: 0,
+          End: last,
+        }
+        const next = map[e.key]
         if (next === undefined) return
         e.preventDefault()
-        this.selectTab(next)
+        this.selectTab(next, { fromArrow: false })
         this.tabs[next].focus()
       })
     })
 
     this.syncTabStops()
-    this.backButton.addEventListener('click', () => this.goBack())
-    this.nextButton.addEventListener('click', () => this.goForward())
+    this.syncCounter()
+    this.backButton?.addEventListener('click', () => this.goBack())
+    this.nextButton?.addEventListener('click', () => this.goForward())
   }
 
-  selectTab(index) {
+  selectTab(index, { fromArrow = false } = {}) {
     this.selectedIndex = index
 
     for (let i = 0; i < this.tabs.length; i++) {
-      const active = i === this.selectedIndex ? 'true' : 'false'
-      this.tabs[i].setAttribute('aria-selected', active)
-      this.contents[i].setAttribute('aria-hidden', active === 'true' ? 'false' : 'true')
+      const isSelected = i === this.selectedIndex
+      this.tabs[i].setAttribute('aria-selected', String(isSelected))
+      this.contents[i].hidden = !isSelected
     }
 
+    // Keep the active tab scrolled into view in the mobile horizontal strip.
     if (window.innerWidth <= 799) {
-      this.element.scrollIntoView({ behavior: 'smooth' })
+      this.tabs[index]?.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'nearest',
+        inline: 'nearest',
+      })
+      if (fromArrow) {
+        this.element.scrollIntoView({
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        })
+      }
     }
 
     this.syncTabStops()
+    this.syncCounter()
   }
 
-  // Only the selected tab sits in the Tab order; arrows reach the rest.
+  // Only the selected tab sits in the Tab order; arrow keys reach the rest.
   syncTabStops() {
-    this.tabs.forEach((tab, i) => tab.setAttribute('tabindex', i === this.selectedIndex ? '0' : '-1'))
+    this.tabs.forEach((tab, i) =>
+      tab.setAttribute('tabindex', i === this.selectedIndex ? '0' : '-1')
+    )
+  }
+
+  syncCounter() {
+    if (this.counter) {
+      this.counter.textContent = `${this.selectedIndex + 1} / ${this.tabs.length}`
+    }
   }
 
   goBack() {
     const newIndex = this.selectedIndex ? this.selectedIndex - 1 : this.tabs.length - 1
-    this.selectTab(newIndex)
+    this.selectTab(newIndex, { fromArrow: true })
   }
 
   goForward() {
     const newIndex = this.selectedIndex < this.tabs.length - 1 ? this.selectedIndex + 1 : 0
-    this.selectTab(newIndex)
+    this.selectTab(newIndex, { fromArrow: true })
   }
 }
 
-// Initialize tab panels
 document.querySelectorAll('[data-component="tab-panel"]').forEach((panel) => new TabPanel(panel))
 
-// Hamburger menu
-let isHamburgerMenuOpen = false
+// Mobile navigation menu
+;(() => {
+  const toggle = document.getElementById('menu-toggle')
+  const menu = document.getElementById('navigation-menu')
+  if (!toggle || !menu) return
 
-const hamburgerMenuButton = document.querySelector('#navbar-container nav button')
-const hamburgerMenu = document.querySelector('#navigation-menu')
+  const desktopQuery = window.matchMedia('(min-width: 800px)')
+  let isOpen = false
+  let releaseTrap = null
 
-// Function to trap focus within the menu when it is open
-let releaseTrapFocus
-const trapFocus = (element) => {
-  const focusableElements = element.querySelectorAll(
-    'a, button, input, textarea, select, details, [tabindex]:not([tabindex="-1"])'
-  )
-  const firstFocusableElement = focusableElements[0]
-  const lastFocusableElement = focusableElements[focusableElements.length - 1]
+  const trapFocus = (container) => {
+    const focusable = container.querySelectorAll(
+      'a, button, input, textarea, select, details, [tabindex]:not([tabindex="-1"])'
+    )
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    if (!first || !last) return () => {}
 
-  const trap = (e) => {
-    const isTabPressed = e.key === 'Tab' || e.keyCode === 9
+    const onKeyDown = (e) => {
+      if (e.key !== 'Tab') return
+      if (e.shiftKey && document.activeElement === first) {
+        last.focus()
+        e.preventDefault()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        first.focus()
+        e.preventDefault()
+      }
+    }
 
-    if (!isTabPressed) {
+    container.addEventListener('keydown', onKeyDown)
+    return () => container.removeEventListener('keydown', onKeyDown)
+  }
+
+  const syncMenuInert = () => {
+    if (desktopQuery.matches) {
+      menu.classList.remove('open')
+      isOpen = false
+      toggle.setAttribute('aria-expanded', 'false')
+      toggle.setAttribute('aria-label', 'Open menu')
+      menu.removeAttribute('inert')
+      menu.removeAttribute('aria-hidden')
+      if (releaseTrap) {
+        releaseTrap()
+        releaseTrap = null
+      }
       return
     }
 
-    if (e.shiftKey) {
-      // Tabbing up
-      if (document.activeElement === firstFocusableElement) {
-        lastFocusableElement.focus()
-        e.preventDefault()
-      }
+    menu.setAttribute('aria-hidden', String(!isOpen))
+    if (isOpen) {
+      menu.removeAttribute('inert')
     } else {
-      // Tabbing down
-      if (document.activeElement === lastFocusableElement) {
-        firstFocusableElement.focus()
-        e.preventDefault()
+      menu.setAttribute('inert', '')
+    }
+  }
+
+  const setOpen = (next, { restoreFocus = false } = {}) => {
+    isOpen = next
+    menu.classList.toggle('open', isOpen)
+    toggle.setAttribute('aria-expanded', String(isOpen))
+    toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu')
+    syncMenuInert()
+
+    if (isOpen) {
+      releaseTrap = trapFocus(menu)
+      menu.querySelector('a')?.focus()
+    } else {
+      if (releaseTrap) {
+        releaseTrap()
+        releaseTrap = null
+      }
+      if (restoreFocus) {
+        toggle.focus()
       }
     }
   }
 
-  element.addEventListener('keydown', trap)
+  toggle.addEventListener('click', () => setOpen(!isOpen))
 
-  return () => {
-    element.removeEventListener('keydown', trap)
-  }
-}
-
-// Function to close the hamburger menu when the Escape key is pressed
-const closeHamburgerMenuOnEscape = (e) => {
-  if (e.key === 'Escape') {
-    toggleHamburgerMenu()
-  }
-}
-
-// Function to toggle the hamburger menu
-const toggleHamburgerMenu = () => {
-  hamburgerMenu.classList.toggle('open')
-  isHamburgerMenuOpen = hamburgerMenu.classList.contains('open')
-  hamburgerMenuButton.setAttribute('aria-expanded', String(isHamburgerMenuOpen))
-
-  if (isHamburgerMenuOpen) {
-    document.addEventListener('keydown', closeHamburgerMenuOnEscape)
-    releaseTrapFocus = trapFocus(hamburgerMenu)
-  } else {
-    document.removeEventListener('keydown', closeHamburgerMenuOnEscape)
-    if (releaseTrapFocus) releaseTrapFocus()
-  }
-}
-
-;(() => {
-  // Add click event listener to the hamburger menu button
-  hamburgerMenuButton.addEventListener('click', toggleHamburgerMenu)
-
-  // Add click event listener to the document to handle clicks outside the menu
-  document.addEventListener('click', function (event) {
-    const isClickInsideMenu = hamburgerMenu.contains(event.target)
-    const isClickOnButton = hamburgerMenuButton.contains(event.target)
-
-    if (!isClickInsideMenu && !isClickOnButton && isHamburgerMenuOpen) {
-      toggleHamburgerMenu()
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen) {
+      setOpen(false, { restoreFocus: true })
     }
   })
+
+  document.addEventListener('click', (event) => {
+    if (isOpen && !menu.contains(event.target) && !toggle.contains(event.target)) {
+      setOpen(false)
+    }
+  })
+
+  menu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (isOpen) setOpen(false)
+    })
+  })
+
+  desktopQuery.addEventListener('change', syncMenuInert)
+  syncMenuInert()
 })()
 
-// Smooth scrolling anchors
+// Smooth scrolling for in-page anchor links
 ;(() => {
-  for (let anchor of document.querySelectorAll('a[href^="#"]')) {
+  for (const anchor of document.querySelectorAll('a[href^="#"]')) {
     anchor.addEventListener('click', function (e) {
-      e.preventDefault()
-
-      if (isHamburgerMenuOpen) {
-        toggleHamburgerMenu()
-      }
-
       const target = this.getAttribute('href')
-      document.querySelector(target).scrollIntoView({
-        behavior: 'smooth',
+      if (!target || target === '#') return
+      const el = document.querySelector(target)
+      if (!el) return
+
+      e.preventDefault()
+      el.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
       })
-      // Keep the address in step so a section can be copied and shared.
-      history.pushState(null, '', target)
+      if (target !== '#top') {
+        history.pushState(null, '', target)
+      }
     })
   }
 })()
@@ -178,6 +229,7 @@ const toggleHamburgerMenu = () => {
 ;(() => {
   const accessKey = '28683c12-4770-4cc2-aa82-bf220676c336'
   const form = document.querySelector('#contact form')
+  if (!form) return
   let isSubmitting = false
 
   const ERROR_MESSAGE =
@@ -185,9 +237,7 @@ const toggleHamburgerMenu = () => {
 
   const clearError = () => {
     const existing = form.querySelector('.contact-error')
-    if (existing) {
-      existing.remove()
-    }
+    if (existing) existing.remove()
   }
 
   const showError = (text = ERROR_MESSAGE) => {
@@ -196,40 +246,27 @@ const toggleHamburgerMenu = () => {
     error.className = 'contact-error'
     error.setAttribute('role', 'alert')
     error.textContent = text
-    form.querySelector('.button').parentNode.after(error)
+    form.querySelector('.form-actions').after(error)
   }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault()
+    if (isSubmitting) return
 
-    if (isSubmitting) {
-      return
-    }
-
-    // One-word messages are almost always bots. Ask for more instead of pretending to send,
-    // so a real visitor never gets a false confirmation.
     const message = document.querySelector('#contact-message').value
     if (message.trim().split(/\s+/).length < 2) {
       showError('Please write a little more so I know what you have in mind.')
+      document.querySelector('#contact-message').focus()
       return
     }
 
-    // Prevent resubmitting the form while submitting
     isSubmitting = true
-    const button = e.target.querySelector('.button')
+    const button = form.querySelector('button[type="submit"]')
+    const originalLabel = button.textContent
     button.disabled = true
+    button.textContent = 'Sending…'
     clearError()
 
-    // Preserve the container height to prevent jarring collapse
-    const contactContainer = document.querySelector('#contact')
-
-    const containerClientHeight = contactContainer.clientHeight
-    const containerComputedStyle = window.getComputedStyle(contactContainer)
-    const containerMargin =
-      parseInt(containerComputedStyle.paddingTop, 10) + parseInt(containerComputedStyle.paddingBottom, 10)
-    const containerHeight = containerClientHeight - containerMargin
-
-    // Try to send the message
     const name = document.querySelector('#contact-name').value
     const email = document.querySelector('#contact-email').value
 
@@ -250,13 +287,15 @@ const toggleHamburgerMenu = () => {
       const data = await response.json()
 
       if (response.ok && data.success) {
-        // Fix the height of the container
-        document.querySelector('#contact').style.height = `${containerHeight}px`
-
-        // Replace form with sent notification
         const sent = document.createElement('div')
-        sent.innerHTML = "<p>Thanks for reaching out! Your message is on its way, and I'll get back to you soon.</p>"
+        sent.className = 'contact-thanks'
+        sent.setAttribute('role', 'status')
+        sent.setAttribute('aria-live', 'polite')
+        sent.setAttribute('tabindex', '-1')
+        sent.innerHTML =
+          "<p>Got it, thanks. I'll read your message and usually reply within a day.</p>"
         form.parentNode.replaceChild(sent, form)
+        sent.focus()
       } else {
         console.error('Error sending email', data.message)
         showError()
@@ -267,6 +306,7 @@ const toggleHamburgerMenu = () => {
     } finally {
       isSubmitting = false
       button.disabled = false
+      button.textContent = originalLabel
     }
   })
 })()

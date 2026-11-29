@@ -1,16 +1,16 @@
 <!--
     Oh hey, thanks for taking an interest in my code!
-    I decided to go back to basics for my portfolio page -- good old vanilla JS and CSS.
-    The only imports here are the fonts. Performance benefits aside, building this way was incredibly
-    cathartic. If you've been stuck in framework land for a while, I'd strongly recommend giving vanilla
-    a shot.
+    I decided to go back to basics for my portfolio page: good old vanilla HTML, CSS, and JS.
+    The only external imports here are the fonts. Performance benefits aside, building this way was
+    incredibly cathartic. If you've been stuck in framework land for a while, I'd strongly recommend
+    giving vanilla a shot.
 
-    fyi this site should navigate smoothly in both desktop and mobile environments and should degrade
-    gracefully if JavaScript is disabled in your browser. If you happen to spot any issues, please let me know!
+    This site navigates cleanly on desktop and mobile and stays readable if JavaScript is disabled.
+    If you spot any issues, let me know!
 -->
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="top">
 
 <head>
     <meta charset="UTF-8" />
@@ -20,6 +20,7 @@
     <meta name="description" content="Derrick Wiest is a Pittsburgh-based software engineer building full-stack web and mobile products, from pinball leaderboards to enterprise fulfillment platforms." />
     <meta name="author" content="Derrick Wiest" />
     <link rel="canonical" href="https://dlwiest.com/" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -38,14 +39,12 @@
     <meta name="twitter:title" content="Derrick Wiest | Software Engineer" />
     <meta name="twitter:description" content="Pittsburgh-based software engineer building full-stack web and mobile products, from pinball leaderboards to enterprise fulfillment platforms." />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&display=swap"
-        rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
-        rel="stylesheet">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet"
+    />
 
     <link rel="stylesheet" href="style/reset.css" />
     <link rel="stylesheet" href="style/tab-panel.css" />
@@ -53,10 +52,19 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <div id="navbar-container" class="container">
         <div class="content">
-            <nav>
-                <button aria-label="Menu" aria-expanded="false" aria-controls="navigation-menu"><i class="fa-solid fa-bars"></i></button>
+            <nav aria-label="Primary">
+                <a class="nav-brand" href="#top">Derrick Wiest</a>
+                <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navigation-menu">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+                        <line x1="4" y1="6" x2="20" y2="6" />
+                        <line x1="4" y1="12" x2="20" y2="12" />
+                        <line x1="4" y1="18" x2="20" y2="18" />
+                    </svg>
+                </button>
                 <div id="navigation-menu">
                     <ul>
                         <li><a href="#projects">Projects</a></li>
@@ -74,116 +82,114 @@
             <header>
                 <div id="header-main">
                     <div id="header-main-copy">
-                        <span>Hi, I'm</span>
+                        <span class="hero-eyebrow">Hi, I'm</span>
                         <h1 class="text-dark-blue">Derrick Wiest</h1>
                         <p>Pittsburgh-based <span class="text-blue">software engineer</span> building full-stack web and mobile products, from pinball leaderboards to enterprise fulfillment platforms.</p>
                     </div>
 
                     <div id="header-main-photo">
-                        <img src="img/headshot.png" alt="Derrick Wiest" id="headshot-container" />
+                        <img src="img/headshot.png" alt="Derrick Wiest" id="headshot-container" width="216" height="216" />
                     </div>
                 </div>
 
                 <div id="header-contact">
                     <a class="button" href="#contact">Get in touch</a>
+                    <div class="hero-links">
+                        <a href="https://github.com/dlwiest" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+                            </svg>
+                            <span>GitHub</span>
+                            <span class="sr-only"> (opens in a new tab)</span>
+                        </a>
+                        <a href="https://linkedin.com/in/dlwiest" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                            </svg>
+                            <span>LinkedIn</span>
+                            <span class="sr-only"> (opens in a new tab)</span>
+                        </a>
+                    </div>
                 </div>
             </header>
         </div>
     </div>
 
-    <main class="bg-off-white">
+    <main id="main-content" class="bg-off-white">
         <div class="container">
             <div class="content">
-                <section id="projects">
-                    <h2>Projects</h2>
-                    
+                <section id="projects" aria-labelledby="projects-heading">
+                    <h2 id="projects-heading">Projects</h2>
+
                     <div data-component="tab-panel">
-                        <div data-tabs>
-                            <button data-tab="1" role="tab" aria-selected="true">Flippd</button>
-                            <button data-tab="2" role="tab" aria-selected="false">hass-react</button>
-                            <button data-tab="3" role="tab" aria-selected="false">LD24xx Radar Tuner</button>
-                            <button data-tab="4" role="tab" aria-selected="false">JukeRabbit</button>
-                            <button data-tab="5" role="tab" aria-selected="false">Bahía Pez Vela</button>
+                        <div data-tabs role="tablist" aria-label="Projects">
+                            <button type="button" id="project-tab-1" data-tab="1" role="tab" aria-selected="true" aria-controls="project-panel-1">Flippd</button>
+                            <button type="button" id="project-tab-2" data-tab="2" role="tab" aria-selected="false" aria-controls="project-panel-2">JukeRabbit</button>
+                            <button type="button" id="project-tab-3" data-tab="3" role="tab" aria-selected="false" aria-controls="project-panel-3">ts-tonal-mcp</button>
+                            <button type="button" id="project-tab-4" data-tab="4" role="tab" aria-selected="false" aria-controls="project-panel-4">hass-react</button>
+                            <button type="button" id="project-tab-5" data-tab="5" role="tab" aria-selected="false" aria-controls="project-panel-5">LD24xx Radar Tuner</button>
+                            <button type="button" id="project-tab-6" data-tab="6" role="tab" aria-selected="false" aria-controls="project-panel-6">Bahía Pez Vela</button>
                         </div>
 
                         <div data-tab-contents>
-
-                            <div data-tab-content="1" role="tabpanel" aria-hidden="false">
-                                <a href="https://flippd.gg" target="_blank" class="project-item bg-white">
+                            <div id="project-panel-1" data-tab-content="1" role="tabpanel" aria-labelledby="project-tab-1">
+                                <article class="project-item bg-white">
                                     <div class="project-header">
-                                        <h3>Flippd <i class="fa-solid fa-external-link"></i></h3>
+                                        <h3>
+                                            <a href="https://flippd.gg" target="_blank" rel="noopener noreferrer">
+                                                Flippd
+                                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                                    <polyline points="15 3 21 3 21 9" />
+                                                    <line x1="10" y1="14" x2="21" y2="3" />
+                                                </svg>
+                                                <span class="sr-only"> (opens in a new tab)</span>
+                                            </a>
+                                        </h3>
                                     </div>
 
-                                    <p>In July 2024, Alex Phelps brought me and Brendan Turner on to build what started as PinHub and has since become Flippd. Alex, the founder and CEO, wanted a real home base for competitive pinball. Brendan took the back end and I led the front end. What began as a content aggregator is now a full platform for tracking scores, climbing leaderboards, and getting to know the machines you play.</p>
-                                    <p>Flippd is really about your pinball history. You can log scores, chase personal bests, and compare with friends across global and local leaderboards, or connect Stern Insider Connected to import your Stern scores automatically. Around that sits a machine encyclopedia of rules and strategy guides, interactive venue maps, and event listings that plug players into their local scene. A social feed ties it together with standout scores and community highlights.</p>
-                                    <p>In December 2024, Flippd acquired Pindigo, folding years of score-tracking history and an established community into the platform.</p>
-                                    
+                                    <p>In July 2024, founder Alex Phelps brought me and Brendan Turner on to build what started as PinHub and became Flippd. Brendan handled the back end and I led the front end. What began as a pinball content aggregator grew into a full platform for logging scores, climbing global and local leaderboards, and tracking personal bests.</p>
+                                    <p>Players can connect Stern Insider Connected to pull Stern scores automatically, or snap a photo of a machine to log a game. Score submission hooks into the team's in-house computer vision models, which identify the machine from over 1,500 titles and read the score off the display. The site also includes a machine encyclopedia with rules and strategy guides, venue maps, event listings, and a community feed.</p>
+                                    <p>In December 2024, Flippd acquired Pindigo, bringing years of score history and an existing player community onto the platform.</p>
+
                                     <div class="tags">
                                         <span class="tag">React</span>
                                         <span class="tag">Next.js</span>
                                         <span class="tag">TypeScript</span>
-                                        <span class="tag">PostgreSQL</span>
+                                        <span class="tag">Supabase</span>
                                         <span class="tag">Mapbox</span>
-                                        <span class="tag">Real-time</span>
+                                        <span class="tag">ONNX Runtime</span>
                                     </div>
-                                </a>
+
+                                    <div class="project-footer">
+                                        <a class="project-cta" href="https://flippd.gg" target="_blank" rel="noopener noreferrer">
+                                            Visit flippd.gg
+                                            <span aria-hidden="true">↗</span>
+                                            <span class="sr-only"> (opens in a new tab)</span>
+                                        </a>
+                                    </div>
+                                </article>
                             </div>
 
-
-                            <div data-tab-content="2" role="tabpanel" aria-hidden="false">
-                                <a href="https://hass-react.com" target="_blank" class="project-item bg-white">
+                            <div id="project-panel-2" data-tab-content="2" role="tabpanel" aria-labelledby="project-tab-2">
+                                <article class="project-item bg-white">
                                     <div class="project-header">
-                                        <h3>hass-react <i class="fa-solid fa-external-link"></i></h3>
+                                        <h3>
+                                            <a href="https://jukerabbit.app" target="_blank" rel="noopener noreferrer">
+                                                JukeRabbit
+                                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                                    <polyline points="15 3 21 3 21 9" />
+                                                    <line x1="10" y1="14" x2="21" y2="3" />
+                                                </svg>
+                                                <span class="sr-only"> (opens in a new tab)</span>
+                                            </a>
+                                        </h3>
                                     </div>
 
-                                    <p>I run Home Assistant at home and wanted a dashboard that looked like something I'd designed rather than something I'd configured. Every option I found hands you its own UI and lets you theme around the edges. hass-react goes the other way: it gives you live entity state and typed controls, and you write every pixel yourself.</p>
-                                    <p>The interesting problem was state. A house has hundreds of entities, and the naive approach re-renders the whole tree whenever any one of them changes. So a single shared WebSocket keeps everything in sync while each component only re-renders when its own entity moves. All 17 entity types work either as a render-prop component or a hook, so you choose per component instead of committing to one style up front.</p>
-                                    <p>The piece I didn't expect to enjoy building is the mock mode: a simulated Home Assistant that answers service calls and state changes like the real one, so you can work on a dashboard without a house nearby. Auth covers OAuth with token refresh, long-lived tokens, and a server-side transport that keeps credentials out of the browser. It's MIT, on npm, and documented at hass-react.com.</p>
-
-                                    <div class="tags">
-                                        <span class="tag">React</span>
-                                        <span class="tag">TypeScript</span>
-                                        <span class="tag">Library Design</span>
-                                        <span class="tag">WebSockets</span>
-                                        <span class="tag">OAuth</span>
-                                        <span class="tag">Open Source</span>
-                                    </div>
-                                </a>
-                            </div>
-
-                            <div data-tab-content="3" role="tabpanel" aria-hidden="false">
-                                <a href="https://apps.apple.com/us/app/ld24xx-radar-tuner/id6792838778" target="_blank" class="project-item bg-white">
-                                    <div class="project-header">
-                                        <h3>LD24xx Radar Tuner <i class="fa-solid fa-external-link"></i></h3>
-                                    </div>
-
-                                    <p>I picked up a few cheap mmWave radar sensors for better occupancy detection around the house. The only way to configure them turned out to be a barely translated app that hands you raw threshold numbers and no way to see what they do. So I built the one I wanted: connect over Bluetooth, watch a live radar plot of what the sensor sees, and tune it while you walk the room.</p>
-                                    <p>Most of the work was in the protocol. These sensors speak a binary command format over Bluetooth LE and ship no mobile SDK, so I checked every frame against a known-good open source implementation before writing any of it, then built the reassembler that turns the notification stream back into config acknowledgements and per-gate energy readings.</p>
-                                    <p>My favorite part is the calibration. Every room reflects radar differently, so factory defaults are a guess. The app measures the room's own background noise at each distance band and places detection thresholds relative to that. I confirmed the writes really reach the chip by reading them back with the manufacturer's tool after power cycling the sensor.</p>
-                                    <p>It's on the App Store and Google Play now. Everything runs on device: no backend, no accounts, no analytics, just Bluetooth to the sensor.</p>
-
-                                    <div class="tags">
-                                        <span class="tag">React Native</span>
-                                        <span class="tag">Expo</span>
-                                        <span class="tag">TypeScript</span>
-                                        <span class="tag">Bluetooth LE</span>
-                                        <span class="tag">Binary Protocols</span>
-                                        <span class="tag">iOS</span>
-                                        <span class="tag">Android</span>
-                                    </div>
-                                </a>
-                            </div>
-
-
-                            <div data-tab-content="4" role="tabpanel" aria-hidden="false">
-                                <a href="https://jukerabbit.app" target="_blank" class="project-item bg-white">
-                                    <div class="project-header">
-                                        <h3>JukeRabbit <i class="fa-solid fa-external-link"></i></h3>
-                                    </div>
-
-                                    <p>JukeRabbit came out of a scene I'd lived through too many times: the party where the music turns into a turf war. Someone grabs the aux, and suddenly everyone's jockeying over the queue. So I built the house-party answer to TouchTunes: the host starts a session, connects their speakers, and shares a six-digit code or QR; guests join from their phones to request songs and watch the playlist evolve in real time.</p>
-                                    <p>The part I'm proudest of is the queue itself. Instead of tacking each new request onto the end of an ever-growing list, JukeRabbit weighs songs by how long it's been since each guest last heard one of their picks, so nobody gets drowned out and everyone stays in the mix.</p>
-                                    <p>I revived it after a long hiatus: ported it to Apple Music and gave it a full UI overhaul. It's live at jukerabbit.app, nothing to install. Open it up and start a session.</p>
+                                    <p>A collaborative Apple Music jukebox for gatherings. A host starts a session on their speakers and shares a six-digit code or QR code, and guests join from their phones to request songs and follow playback live with nothing to install.</p>
+                                    <p>Instead of dumping requests onto a plain first-in, first-out list, the queue runs a fair round-robin rotation so nobody can hijack the speakers. If another guest picks a song that is already sitting further down the queue, they can bump it into their earlier turn with shared credit, with all turn order and ownership rules enforced on the server.</p>
+                                    <p>Hosts and cohosts can also seed a room from an Apple Music playlist (automatically skipping duplicates and unavailable tracks), and auto-radio keeps music going if requests run out. Live at jukerabbit.app.</p>
 
                                     <div class="tags">
                                         <span class="tag">Next.js</span>
@@ -193,20 +199,158 @@
                                         <span class="tag">Real-time</span>
                                         <span class="tag">Queue Management</span>
                                     </div>
-                                </a>
+
+                                    <div class="project-footer">
+                                        <a class="project-cta" href="https://jukerabbit.app" target="_blank" rel="noopener noreferrer">
+                                            Visit jukerabbit.app
+                                            <span aria-hidden="true">↗</span>
+                                            <span class="sr-only"> (opens in a new tab)</span>
+                                        </a>
+                                    </div>
+                                </article>
                             </div>
 
-
-                            <div data-tab-content="5" role="tabpanel" aria-hidden="false">
-                                <a href="https://bahiapezvela.com" target="_blank" class="project-item bg-white">
+                            <div id="project-panel-3" data-tab-content="3" role="tabpanel" aria-labelledby="project-tab-3">
+                                <article class="project-item bg-white">
                                     <div class="project-header">
-                                        <h3>Bahía Pez Vela <i class="fa-solid fa-external-link"></i></h3>
+                                        <h3>
+                                            <a href="https://github.com/dlwiest/ts-tonal-mcp" target="_blank" rel="noopener noreferrer">
+                                                ts-tonal-mcp
+                                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                                    <polyline points="15 3 21 3 21 9" />
+                                                    <line x1="10" y1="14" x2="21" y2="3" />
+                                                </svg>
+                                                <span class="sr-only"> (opens in a new tab)</span>
+                                            </a>
+                                        </h3>
                                     </div>
 
-                                    <p>In 2024, I built my first marketing site: Bahía Pez Vela, a luxury resort community in Costa Rica. Hospitality was new territory for me, and that was exactly the appeal: it pushed me well outside the product work I was used to.</p>
-                                    <p>The hardest part was availability. Their existing booking platform offered essentially no API, so I scraped its HTML responses to pull real-time availability, then cached and filtered the results so guests get a fast search without ever leaving the site.</p>
-                                    <p>Because the audience is international, I built localization in from the ground up with Paraglide, serving both English and Spanish behind clean, language-aware URLs. I also got another chance to work with Mapbox, building an interactive resort map where guests can explore individual villas and check their availability on the spot.</p>
-                                    
+                                    <p>I use a Tonal at home and wanted to ask an AI assistant real questions about my workout history, muscle readiness, and progression without copying numbers out of the app by hand. Tonal doesn't offer a public API, so I wrote and published a typed TypeScript client (@dlwiest/ts-tonal-client on npm) covering auth token refresh, caching, and set-level workout data.</p>
+                                    <p>ts-tonal-mcp wraps that client in a Model Context Protocol server so Claude and other MCP tools can read completed workouts, streaks, recovery metrics, and the movement library, or create and edit custom workouts with per-set programming and supersets. It runs locally over stdio or remotely over Streamable HTTP with bearer-token auth.</p>
+                                    <p>Other Tonal owners have picked it up for their own training too, and a few have messaged me on LinkedIn after getting it set up.</p>
+
+                                    <div class="tags">
+                                        <span class="tag">TypeScript</span>
+                                        <span class="tag">MCP</span>
+                                        <span class="tag">Node.js</span>
+                                        <span class="tag">Streamable HTTP</span>
+                                        <span class="tag">npm Package</span>
+                                        <span class="tag">Open Source</span>
+                                    </div>
+
+                                    <div class="project-footer">
+                                        <a class="project-cta" href="https://github.com/dlwiest/ts-tonal-mcp" target="_blank" rel="noopener noreferrer">
+                                            View ts-tonal-mcp on GitHub
+                                            <span aria-hidden="true">↗</span>
+                                            <span class="sr-only"> (opens in a new tab)</span>
+                                        </a>
+                                        <a class="project-cta" href="https://github.com/dlwiest/ts-tonal-client" target="_blank" rel="noopener noreferrer">
+                                            View ts-tonal-client on GitHub
+                                            <span aria-hidden="true">↗</span>
+                                            <span class="sr-only"> (opens in a new tab)</span>
+                                        </a>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <div id="project-panel-4" data-tab-content="4" role="tabpanel" aria-labelledby="project-tab-4">
+                                <article class="project-item bg-white">
+                                    <div class="project-header">
+                                        <h3>
+                                            <a href="https://hass-react.com" target="_blank" rel="noopener noreferrer">
+                                                hass-react
+                                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                                    <polyline points="15 3 21 3 21 9" />
+                                                    <line x1="10" y1="14" x2="21" y2="3" />
+                                                </svg>
+                                                <span class="sr-only"> (opens in a new tab)</span>
+                                            </a>
+                                        </h3>
+                                    </div>
+
+                                    <p>I run Home Assistant at home and wanted a custom dashboard instead of theming someone else's UI around the edges. hass-react gives you live entity state and typed controls while leaving every pixel of the markup and styling up to you.</p>
+                                    <p>A typical house has hundreds of entities, and a naive React store re-renders the whole page whenever any sensor ticks. A single shared WebSocket keeps state synced while each component only updates when its own entity changes. All 17 entity types work either as hooks or render-prop components, depending on how you want to structure a view.</p>
+                                    <p>I also built a mock Home Assistant server into the library so you can design and test dashboards without a live house connected. Auth supports OAuth with token refresh, long-lived tokens, and a server-side proxy that keeps credentials out of the browser. Published on npm under MIT.</p>
+
+                                    <div class="tags">
+                                        <span class="tag">React</span>
+                                        <span class="tag">TypeScript</span>
+                                        <span class="tag">Library Design</span>
+                                        <span class="tag">WebSockets</span>
+                                        <span class="tag">OAuth</span>
+                                        <span class="tag">Open Source</span>
+                                    </div>
+
+                                    <div class="project-footer">
+                                        <a class="project-cta" href="https://hass-react.com" target="_blank" rel="noopener noreferrer">
+                                            Visit hass-react.com
+                                            <span aria-hidden="true">↗</span>
+                                            <span class="sr-only"> (opens in a new tab)</span>
+                                        </a>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <div id="project-panel-5" data-tab-content="5" role="tabpanel" aria-labelledby="project-tab-5">
+                                <article class="project-item bg-white">
+                                    <div class="project-header">
+                                        <h3>
+                                            <a href="https://apps.apple.com/us/app/ld24xx-radar-tuner/id6792838778" target="_blank" rel="noopener noreferrer">
+                                                LD24xx Radar Tuner
+                                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                                    <polyline points="15 3 21 3 21 9" />
+                                                    <line x1="10" y1="14" x2="21" y2="3" />
+                                                </svg>
+                                                <span class="sr-only"> (opens in a new tab)</span>
+                                            </a>
+                                        </h3>
+                                    </div>
+
+                                    <p>After buying a few cheap mmWave radar sensors for home occupancy detection, I found that the only way to configure them was a barely translated vendor app showing raw threshold numbers with no visual feedback. I built an iOS and Android app that connects over Bluetooth, plots live radar energy as you walk the room, and lets you tune thresholds on the spot.</p>
+                                    <p>The sensors speak a binary protocol over Bluetooth LE with no mobile SDK. I verified each command frame against an open-source reference implementation, then wrote a packet reassembler to turn raw BLE notifications into config acknowledgements and per-gate energy readings.</p>
+                                    <p>Because every room reflects radar differently, the app can sample background noise across each distance band and set detection thresholds relative to the room instead of guessing from factory defaults. Everything runs directly between the phone and the sensor with no backend, accounts, or analytics. Live on the App Store and Google Play.</p>
+
+                                    <div class="tags">
+                                        <span class="tag">React Native</span>
+                                        <span class="tag">Expo</span>
+                                        <span class="tag">TypeScript</span>
+                                        <span class="tag">Bluetooth LE</span>
+                                        <span class="tag">Binary Protocols</span>
+                                        <span class="tag">iOS &amp; Android</span>
+                                    </div>
+
+                                    <div class="project-footer">
+                                        <a class="project-cta" href="https://apps.apple.com/us/app/ld24xx-radar-tuner/id6792838778" target="_blank" rel="noopener noreferrer">
+                                            View on the App Store
+                                            <span aria-hidden="true">↗</span>
+                                            <span class="sr-only"> (opens in a new tab)</span>
+                                        </a>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <div id="project-panel-6" data-tab-content="6" role="tabpanel" aria-labelledby="project-tab-6">
+                                <article class="project-item bg-white">
+                                    <div class="project-header">
+                                        <h3>
+                                            <a href="https://bahiapezvela.com" target="_blank" rel="noopener noreferrer">
+                                                Bahía Pez Vela
+                                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                                    <polyline points="15 3 21 3 21 9" />
+                                                    <line x1="10" y1="14" x2="21" y2="3" />
+                                                </svg>
+                                                <span class="sr-only"> (opens in a new tab)</span>
+                                            </a>
+                                        </h3>
+                                    </div>
+
+                                    <p>A bilingual website for Bahía Pez Vela, an oceanfront resort community in Costa Rica. Their existing booking system had no public API, so guests previously had to leave the site just to check whether a villa was open.</p>
+                                    <p>I built a server-side scraper and cache over their booking platform so guests can search real-time availability without leaving the site, paired with an interactive Mapbox map for browsing individual villas and full English and Spanish routing via Paraglide. Since the new site launched, bookings have doubled.</p>
+
                                     <div class="tags">
                                         <span class="tag">Next.js</span>
                                         <span class="tag">TypeScript</span>
@@ -215,16 +359,34 @@
                                         <span class="tag">Paraglide</span>
                                         <span class="tag">API Scraping</span>
                                     </div>
-                                </a>
+
+                                    <div class="project-footer">
+                                        <a class="project-cta" href="https://bahiapezvela.com" target="_blank" rel="noopener noreferrer">
+                                            Visit bahiapezvela.com
+                                            <span aria-hidden="true">↗</span>
+                                            <span class="sr-only"> (opens in a new tab)</span>
+                                        </a>
+                                    </div>
+                                </article>
                             </div>
-
-                        
-
                         </div>
 
                         <div data-nav-arrows>
-                            <button data-nav-arrow-back aria-label="Previous tab"><i class="fa-solid fa-arrow-left"></i></button>
-                            <button data-nav-arrow-next aria-label="Next tab"><i class="fa-solid fa-arrow-right"></i></button>
+                            <span class="tab-counter" data-tab-counter aria-live="polite">1 / 6</span>
+                            <div class="tab-arrow-buttons">
+                                <button type="button" data-nav-arrow-back aria-label="Previous project">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                        <line x1="19" y1="12" x2="5" y2="12" />
+                                        <polyline points="12 19 5 12 12 5" />
+                                    </svg>
+                                </button>
+                                <button type="button" data-nav-arrow-next aria-label="Next project">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                        <line x1="5" y1="12" x2="19" y2="12" />
+                                        <polyline points="12 5 19 12 12 19" />
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -233,72 +395,66 @@
 
         <div class="container">
             <div class="content">
-                <section id="experience">
-                    <h2>Experience</h2>
+                <section id="experience" aria-labelledby="experience-heading">
+                    <h2 id="experience-heading">Experience</h2>
 
                     <div data-component="tab-panel">
-                        <div data-tabs>
-                            <button data-tab="1" role="tab" aria-selected="true">Dick's Sporting Goods</button>
-                            <button data-tab="2" role="tab" aria-selected="false">JazzHR</button>
-                            <button data-tab="3" role="tab" aria-selected="false">Friday Systems</button>
-                            <button data-tab="4" role="tab" aria-selected="false">Industry Weapon</button>
-                            <button data-tab="5" role="tab" aria-selected="false">VIVA Health</button>
-                            <button data-tab="6" role="tab" aria-selected="false">Penn State University</button>
+                        <div data-tabs role="tablist" aria-label="Work experience">
+                            <button type="button" id="exp-tab-1" data-tab="1" role="tab" aria-selected="true" aria-controls="exp-panel-1">Dick's Sporting Goods</button>
+                            <button type="button" id="exp-tab-2" data-tab="2" role="tab" aria-selected="false" aria-controls="exp-panel-2">JazzHR</button>
+                            <button type="button" id="exp-tab-3" data-tab="3" role="tab" aria-selected="false" aria-controls="exp-panel-3">Friday Systems</button>
+                            <button type="button" id="exp-tab-4" data-tab="4" role="tab" aria-selected="false" aria-controls="exp-panel-4">Industry Weapon</button>
+                            <button type="button" id="exp-tab-5" data-tab="5" role="tab" aria-selected="false" aria-controls="exp-panel-5">VIVA Health</button>
+                            <button type="button" id="exp-tab-6" data-tab="6" role="tab" aria-selected="false" aria-controls="exp-panel-6">Penn State University</button>
                         </div>
 
                         <div data-tab-contents>
-                            <div data-tab-content="1" role="tabpanel" aria-hidden="false">
-                                <div class="experience-item bg-white">
-                                    <div class="experience-icon">
-                                        <i class="fa-solid fa-briefcase"></i>
-                                    </div>
+                            <div id="exp-panel-1" data-tab-content="1" role="tabpanel" aria-labelledby="exp-tab-1">
+                                <article class="experience-item bg-white">
                                     <div class="experience-content">
                                         <div class="experience-header">
                                             <h3>Software Engineer at <span class="text-dark-blue">Dick's Sporting Goods</span></h3>
                                             <div class="date-ranges">
-                                                <small>February 2025 - Present</small>
+                                                <small>February 2025 – Present</small>
                                             </div>
                                         </div>
-        
+
                                         <ul>
-                                            <li>Rebuilt the vendor fulfillment reporting UI. Teams can now see in-progress orders and change them without waiting on a report.</li>
-                                            <li>Load-tested the platform rebuild and prototyped predictive order routing.</li>
-                                            <li>Helped move the platform's hosting to Kubernetes.</li>
+                                            <li>Build the systems store teams use to pick, pack, and hand off online orders, spanning Kotlin/Spring Boot backend services and the Android handheld app on the sales floor.</li>
+                                            <li>Built an internal diagnostic tool (a Python MCP server) that lets engineers and AI assistants query the platform's databases and event streams to track down order problems, with production locked to read-only.</li>
+                                            <li>Shipped handheld app features including scan-and-pack for store-to-store transfers and simpler printer setup.</li>
                                         </ul>
-                                        
+
                                         <div class="tags">
-                                            <span class="tag">Java</span>
-                                            <span class="tag">Spring</span>
-                                            <span class="tag">Camunda</span>
+                                            <span class="tag">Kotlin</span>
+                                            <span class="tag">Spring Boot</span>
+                                            <span class="tag">Android</span>
+                                            <span class="tag">Jetpack Compose</span>
+                                            <span class="tag">Python</span>
+                                            <span class="tag">MCP</span>
                                             <span class="tag">Kubernetes</span>
-                                            <span class="tag">Performance</span>
-                                            <span class="tag">AI Integration</span>
                                         </div>
                                     </div>
-    
-                                </div>
+                                </article>
                             </div>
 
-                            <div data-tab-content="2" role="tabpanel" aria-hidden="false">
-                                <div class="experience-item bg-white">
-                                    <div class="experience-icon">
-                                        <i class="fa-solid fa-briefcase"></i>
-                                    </div>
+                            <div id="exp-panel-2" data-tab-content="2" role="tabpanel" aria-labelledby="exp-tab-2">
+                                <article class="experience-item bg-white">
                                     <div class="experience-content">
                                         <div class="experience-header">
                                             <h3>Software Engineer at <span class="text-dark-blue">JazzHR</span></h3>
                                             <div class="date-ranges">
-                                                <small>August 2021 - July 2024</small>
+                                                <small>August 2021 – July 2024</small>
                                             </div>
                                         </div>
-        
+
                                         <ul>
-                                            <li>Led the migration of the core product's front end from AngularJS to React, and owned the architecture and testing standards that came with it.</li>
-                                            <li>Built and shipped JazzHR's first AI feature, a prototype that used NLP to analyze resumes against job descriptions.</li>
-                                            <li>Shipped Reporting and Candidate Texting while the legacy system was still in production.</li>
-                                            <li>Mentored the team's engineers on React as the migration rolled out.</li>
+                                            <li>Led the migration of the core product's front end from AngularJS to React and TypeScript, owning the architecture and testing standards that came with it.</li>
+                                            <li>Built and shipped JazzHR's first AI feature, a prototype that analyzed resumes against job descriptions with LangChain and the OpenAI API.</li>
+                                            <li>Shipped Reporting and Candidate Texting while the legacy system stayed in production.</li>
+                                            <li>Mentored the team's engineers on React patterns as the migration rolled out.</li>
                                         </ul>
-                                        
+
                                         <div class="tags">
                                             <span class="tag">React</span>
                                             <span class="tag">AngularJS</span>
@@ -308,90 +464,78 @@
                                             <span class="tag">Migration</span>
                                         </div>
                                     </div>
-    
-                                </div>
+                                </article>
                             </div>
 
-                            <div data-tab-content="3" role="tabpanel" aria-hidden="false">
-                                <div class="experience-item bg-white">
-                                    <div class="experience-icon">
-                                        <i class="fa-solid fa-briefcase"></i>
-                                    </div>
+                            <div id="exp-panel-3" data-tab-content="3" role="tabpanel" aria-labelledby="exp-tab-3">
+                                <article class="experience-item bg-white">
                                     <div class="experience-content">
                                         <div class="experience-header">
                                             <h3>Programmer at <span class="text-dark-blue">Friday Systems</span></h3>
                                             <div class="date-ranges">
-                                                <small>October 2020 - August 2021</small>
-                                                <small>August 2011 - December 2013</small>
+                                                <small>October 2020 – August 2021</small>
+                                                <small>August 2011 – December 2013</small>
                                             </div>
                                         </div>
-        
+
                                         <ul>
-                                            <li>Built the CMS that 400+ independent car dealerships used to run their websites and keep vehicle inventory current.</li>
+                                            <li>Built the custom CMS that 400+ independent car dealerships used to run their websites and keep vehicle inventory current.</li>
                                             <li>Shipped the company's first mobile app, so dealers could update listings and upload photos from their phones, released on the App Store and Google Play.</li>
-                                            <li>Maintained the company's vehicle search engines (Motoverse, Auto-Locate, PA AutoFind) and grew the database past 800,000 listings.</li>
+                                            <li>Maintained three vehicle search engines (Motoverse, Auto-Locate, PA AutoFind) and grew the shared database past 800,000 listings.</li>
                                         </ul>
-                                        
+
                                         <div class="tags">
                                             <span class="tag">React Native</span>
                                             <span class="tag">CMS Development</span>
                                             <span class="tag">Mobile Development</span>
                                         </div>
                                     </div>
-    
-                                </div>
+                                </article>
                             </div>
 
-                            <div data-tab-content="4" role="tabpanel" aria-hidden="false">
-                                <div class="experience-item bg-white">
-                                    <div class="experience-icon">
-                                        <i class="fa-solid fa-briefcase"></i>
-                                    </div>
+                            <div id="exp-panel-4" data-tab-content="4" role="tabpanel" aria-labelledby="exp-tab-4">
+                                <article class="experience-item bg-white">
                                     <div class="experience-content">
                                         <div class="experience-header">
-                                            <h3>Front End Engineer at <span class="text-dark-blue">Industry Weapon</span></h3>
+                                            <h3>Front-End Engineer at <span class="text-dark-blue">Industry Weapon</span></h3>
                                             <div class="date-ranges">
-                                                <small>August 2019 - August 2020</small>
+                                                <small>August 2019 – August 2020</small>
                                             </div>
                                         </div>
-        
+
                                         <ul>
-                                            <li>Built 60+ animated templates for digital signage and kiosks in React and TypeScript, tuned to run on low-powered microcomputers.</li>
-                                            <li>Built the dashboards customers used to customize those templates for their own screens.</li>
+                                            <li>Built 60+ animated digital-signage and kiosk templates in React and TypeScript, tuned to run smoothly on low-power microcomputers.</li>
+                                            <li>Created the customer dashboards used to configure and publish those templates to their own displays.</li>
                                             <li>Cut template load times across the range of display hardware the product ran on.</li>
                                         </ul>
-                                        
+
                                         <div class="tags">
                                             <span class="tag">React</span>
+                                            <span class="tag">TypeScript</span>
                                             <span class="tag">Node.js</span>
-                                            <span class="tag">JavaScript</span>
                                             <span class="tag">CSS Animations</span>
                                             <span class="tag">Digital Signage</span>
                                             <span class="tag">Performance</span>
-                                            <span class="tag">UI/UX</span>
                                         </div>
                                     </div>
-    
-                                </div>
+                                </article>
                             </div>
-                            <div data-tab-content="5" role="tabpanel" aria-hidden="false">
-                                <div class="experience-item bg-white">
-                                    <div class="experience-icon">
-                                        <i class="fa-solid fa-briefcase"></i>
-                                    </div>
+
+                            <div id="exp-panel-5" data-tab-content="5" role="tabpanel" aria-labelledby="exp-tab-5">
+                                <article class="experience-item bg-white">
                                     <div class="experience-content">
                                         <div class="experience-header">
                                             <h3>Senior Web Developer at <span class="text-dark-blue">VIVA Health</span></h3>
                                             <div class="date-ranges">
-                                                <small>September 2016 - August 2019</small>
+                                                <small>September 2016 – August 2019</small>
                                             </div>
                                         </div>
-        
+
                                         <ul>
-                                            <li>Led front-end work on the Member Portal mobile app and the internal tools behind a health plan serving 100,000+ members.</li>
-                                            <li>Maintained the company's catalog of web applications, with a focus on keeping them fast and usable for members and staff.</li>
+                                            <li>Led front-end work on the Member Portal mobile app and internal tools behind a health plan serving 100,000+ members.</li>
+                                            <li>Reworked a large catalog of internal web apps to make them faster and easier for staff to use day to day.</li>
                                         </ul>
-                                        
+
                                         <div class="tags">
                                             <span class="tag">Meteor</span>
                                             <span class="tag">JavaScript</span>
@@ -401,46 +545,54 @@
                                             <span class="tag">Performance</span>
                                         </div>
                                     </div>
-    
-                                </div>
+                                </article>
                             </div>
-                            <div data-tab-content="6" role="tabpanel" aria-hidden="false">
-                                <div class="experience-item bg-white">
-                                    <div class="experience-icon">
-                                        <i class="fa-solid fa-briefcase"></i>
-                                    </div>
+
+                            <div id="exp-panel-6" data-tab-content="6" role="tabpanel" aria-labelledby="exp-tab-6">
+                                <article class="experience-item bg-white">
                                     <div class="experience-content">
                                         <div class="experience-header">
                                             <h3>Programmer / Analyst at <span class="text-dark-blue">Penn State University</span></h3>
                                             <div class="date-ranges">
-                                                <small>January 2014 - August 2016</small>
+                                                <small>January 2014 – August 2016</small>
                                             </div>
                                         </div>
-        
+
                                         <ul>
-                                            <li>Shipped the college's first real-time app for event presentations: live Q&amp;A over WebSockets, with moderator controls during the event.</li>
+                                            <li>Built the college's first real-time presentation tool, handling live audience Q&amp;A over WebSockets with moderator controls.</li>
                                             <li>Designed and built a web app students used to draft, revise, and collaborate on business-plan proposals.</li>
-                                            <li>Maintained the college's administrative and e-learning applications, working directly with the faculty and staff who used them.</li>
-                                            <li>Made every one of them accessible from the start, which public funding required and which the users needed anyway.</li>
+                                            <li>Maintained administrative and e-learning apps alongside faculty and staff, making sure every project met accessibility standards from the start.</li>
                                         </ul>
-                                        
+
                                         <div class="tags">
                                             <span class="tag">JavaScript</span>
                                             <span class="tag">WebSockets</span>
                                             <span class="tag">Accessibility</span>
                                             <span class="tag">E-learning</span>
                                             <span class="tag">Real-time</span>
-                                            <span class="tag">Education</span>
+                                            <span class="tag">Higher Ed</span>
                                         </div>
                                     </div>
-    
-                                </div>
+                                </article>
                             </div>
                         </div>
 
                         <div data-nav-arrows>
-                            <button data-nav-arrow-back aria-label="Previous tab"><i class="fa-solid fa-arrow-left"></i></button>
-                            <button data-nav-arrow-next aria-label="Next tab"><i class="fa-solid fa-arrow-right"></i></button>
+                            <span class="tab-counter" data-tab-counter aria-live="polite">1 / 6</span>
+                            <div class="tab-arrow-buttons">
+                                <button type="button" data-nav-arrow-back aria-label="Previous role">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                        <line x1="19" y1="12" x2="5" y2="12" />
+                                        <polyline points="12 19 5 12 12 5" />
+                                    </svg>
+                                </button>
+                                <button type="button" data-nav-arrow-next aria-label="Next role">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                        <line x1="5" y1="12" x2="19" y2="12" />
+                                        <polyline points="12 5 19 12 12 19" />
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -449,64 +601,76 @@
 
         <div class="container">
             <div class="content">
-                <section id="skills">
-                    <h2>Skills</h2>
-                    
+                <section id="skills" aria-labelledby="skills-heading">
+                    <h2 id="skills-heading">Skills</h2>
+
                     <div class="skills-grid">
                         <div class="skill-card bg-white">
                             <div class="skill-header">
-                                <div class="skill-icon">
-                                    <i class="fa-solid fa-code"></i>
+                                <div class="skill-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                        <polyline points="16 18 22 12 16 6" />
+                                        <polyline points="8 6 2 12 8 18" />
+                                    </svg>
                                 </div>
                                 <h3>Front end</h3>
                             </div>
                             <ul>
-                                <li>JavaScript / TypeScript</li>
+                                <li>TypeScript / JavaScript</li>
                                 <li>React</li>
-                                <li>React Native</li>
                                 <li>Next.js</li>
-                                <li>Redux / MobX / Zustand</li>
+                                <li>React Native</li>
+                                <li>Tailwind CSS</li>
                                 <li>CSS3</li>
-                                <li>Tailwind</li>
-                                <li>Jest</li>
-                                <li>Responsive Design</li>
+                                <li>Accessibility (WCAG)</li>
+                                <li>Playwright</li>
+                                <li>Jest / Testing Library</li>
                             </ul>
                         </div>
 
                         <div class="skill-card bg-white">
                             <div class="skill-header">
-                                <div class="skill-icon">
-                                    <i class="fa-solid fa-server"></i>
+                                <div class="skill-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                        <rect x="2" y="3" width="20" height="7" rx="1" />
+                                        <rect x="2" y="14" width="20" height="7" rx="1" />
+                                        <line x1="6" y1="6.5" x2="6.01" y2="6.5" />
+                                        <line x1="6" y1="17.5" x2="6.01" y2="17.5" />
+                                    </svg>
                                 </div>
-                                <h3>Back end &amp; infrastructure</h3>
+                                <h3>Back end &amp; platform</h3>
                             </div>
                             <ul>
-                                <li>Java</li>
-                                <li>Spring</li>
-                                <li>Node.js</li>
-                                <li>Express</li>
-                                <li>PostgreSQL</li>
-                                <li>MongoDB</li>
-                                <li>API Development</li>
-                                <li>Supabase</li>
-                                <li>Vercel</li>
+                                <li>Kotlin</li>
+                                <li>Java / Spring Boot</li>
+                                <li>Node.js / Express</li>
+                                <li>Python</li>
+                                <li>PostgreSQL / Supabase</li>
+                                <li>Kafka</li>
+                                <li>REST APIs</li>
                                 <li>Kubernetes</li>
-                                <li>Camunda</li>
-                                <li>CI/CD</li>
+                                <li>MCP Tooling</li>
+                                <li>Vercel / CI/CD</li>
                             </ul>
                         </div>
 
                         <div class="skill-card bg-white">
                             <div class="skill-header">
-                                <div class="skill-icon">
-                                    <i class="fa-solid fa-palette"></i>
+                                <div class="skill-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                        <rect x="5" y="2" width="14" height="20" rx="2" />
+                                        <line x1="12" y1="18" x2="12.01" y2="18" />
+                                    </svg>
                                 </div>
-                                <h3>Design &amp; UX</h3>
+                                <h3>Mobile, design &amp; craft</h3>
                             </div>
                             <ul>
+                                <li>Android (Jetpack Compose)</li>
                                 <li>UI/UX Design</li>
                                 <li>Figma</li>
-                                <li>Accessibility</li>
+                                <li>Architecture &amp; Migrations</li>
+                                <li>Technical Mentoring</li>
+                                <li>Incident Diagnosis</li>
                             </ul>
                         </div>
                     </div>
@@ -514,35 +678,34 @@
             </div>
         </div>
 
-
         <div class="container bg-blue">
             <div class="content">
-                <section id="contact">
+                <section id="contact" aria-labelledby="contact-heading">
                     <div id="contact-header">
-                        <h2>Send a note</h2>
+                        <h2 id="contact-heading">Send a note</h2>
                         <p>Have a role or a project in mind? I read everything that comes through here and usually reply within a day.</p>
                     </div>
 
-                    <form class="bg-white">
-                        <fieldset>
+                    <form class="bg-white" action="https://api.web3forms.com/submit" method="post">
+                        <input type="hidden" name="access_key" value="28683c12-4770-4cc2-aa82-bf220676c336" />
+                        <div class="field">
                             <label for="contact-name">Name</label>
-                            <input type="text" name="name" id="contact-name" autocomplete="name" required>
-                        </fieldset>
-
-                        <fieldset>
-                            <label for="contact-email">Email</label>
-                            <input type="email" name="email" id="contact-email" autocomplete="email" required>
-                        </fieldset>
-
-                        <fieldset>
-                            <label for="contact-message">Message</label>
-                            <textarea name="message" id="contact-message" autocomplete="off" required rows="4"></textarea>
-                        </fieldset>
-
-                        <div>
-                            <button class="button" type="submit">Send message</button>
+                            <input type="text" id="contact-name" name="name" autocomplete="name" required />
                         </div>
 
+                        <div class="field">
+                            <label for="contact-email">Email</label>
+                            <input type="email" id="contact-email" name="email" autocomplete="email" inputmode="email" required />
+                        </div>
+
+                        <div class="field">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" name="message" autocomplete="off" required rows="4"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="button" type="submit">Send message</button>
+                        </div>
                     </form>
                 </section>
             </div>
@@ -556,18 +719,22 @@
                     <p>© 2026 Derrick Wiest</p>
                 </div>
                 <div id="footer-right">
-                    <nav id="footer-nav">
+                    <nav id="footer-nav" aria-label="Footer">
                         <a href="#projects">Projects</a>
                         <a href="#experience">Experience</a>
                         <a href="#skills">Skills</a>
                         <a href="#contact">Contact</a>
                     </nav>
                     <div id="footer-social">
-                        <a href="https://linkedin.com/in/dlwiest" target="_blank" aria-label="LinkedIn">
-                            <i class="fa-brands fa-linkedin"></i>
+                        <a href="https://linkedin.com/in/dlwiest" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                            </svg>
                         </a>
-                        <a href="https://github.com/dlwiest" target="_blank" aria-label="GitHub">
-                            <i class="fa-brands fa-github"></i>
+                        <a href="https://github.com/dlwiest" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+                            </svg>
                         </a>
                     </div>
                 </div>
