@@ -10,6 +10,12 @@ class TabPanel {
     this.nextButton = this.element.querySelector('[data-nav-arrow-next]')
     this.counter = this.element.querySelector('[data-tab-counter]')
     this.selectedIndex = 0
+    this.slugToIndex = new Map()
+
+    this.tabs.forEach((tab, i) => {
+      const slug = tab.dataset.tabSlug?.toLowerCase()
+      if (slug) this.slugToIndex.set(slug, i)
+    })
 
     this.init()
   }
@@ -49,15 +55,42 @@ class TabPanel {
     this.syncCounter()
     this.backButton?.addEventListener('click', () => this.goBack())
     this.nextButton?.addEventListener('click', () => this.goForward())
+
+    if (this.slugToIndex.size > 0) {
+      this.selectByHash({ scroll: true, instant: true })
+      window.addEventListener('hashchange', () => this.selectByHash({ scroll: true }))
+    }
   }
 
-  selectTab(index, { fromArrow = false } = {}) {
+  selectByHash({ scroll = false, instant = false } = {}) {
+    const slug = window.location.hash.slice(1).toLowerCase()
+    const index = this.slugToIndex.get(slug)
+    if (index === undefined) return false
+
+    this.selectTab(index, { fromArrow: false, updateHash: false })
+    if (scroll) {
+      const section = this.element.closest('section') || this.element
+      section.scrollIntoView({
+        behavior: instant || prefersReducedMotion() ? 'auto' : 'smooth',
+      })
+    }
+    return true
+  }
+
+  selectTab(index, { fromArrow = false, updateHash = true } = {}) {
     this.selectedIndex = index
 
     for (let i = 0; i < this.tabs.length; i++) {
       const isSelected = i === this.selectedIndex
       this.tabs[i].setAttribute('aria-selected', String(isSelected))
       this.contents[i].hidden = !isSelected
+    }
+
+    if (updateHash) {
+      const slug = this.tabs[index]?.dataset.tabSlug
+      if (slug) {
+        history.replaceState(null, '', `#${slug}`)
+      }
     }
 
     // Keep the active tab scrolled into view in the mobile horizontal strip.
@@ -227,9 +260,9 @@ document.querySelectorAll('[data-component="tab-panel"]').forEach((panel) => new
 
 // Contact form
 ;(() => {
-  const accessKey = '28683c12-4770-4cc2-aa82-bf220676c336'
   const form = document.querySelector('#contact form')
   if (!form) return
+  const accessKey = form.elements.access_key?.value
   let isSubmitting = false
 
   const ERROR_MESSAGE =
@@ -251,7 +284,7 @@ document.querySelectorAll('[data-component="tab-panel"]').forEach((panel) => new
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault()
-    if (isSubmitting) return
+    if (isSubmitting || form.elements.botcheck?.checked) return
 
     const message = document.querySelector('#contact-message').value
     if (message.trim().split(/\s+/).length < 2) {

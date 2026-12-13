@@ -4,7 +4,6 @@
   --color-black: #222;
   --color-gray: #555;
   --color-medium-gray: #76828e;
-  --color-light-gray: #d1d5db;
   --color-field-border: #76828e;
   --color-blue: #006989;
   --color-dark-blue: #005c78;
@@ -63,6 +62,10 @@ body {
 
 .skip-link:focus {
   top: 0.75rem;
+}
+
+.skip-link:hover {
+  color: #ffffff;
 }
 
 :focus-visible {
@@ -666,6 +669,10 @@ section h2 {
   font-size: 1rem;
 }
 
+.honeypot {
+  display: none;
+}
+
 .contact-error {
   color: #b42318;
   font-size: 0.9rem;
@@ -705,7 +712,7 @@ footer {
 }
 
 #copyright p {
-  color: var(--color-light-gray);
+  color: rgba(255, 255, 255, 0.85);
   font-size: 0.82rem;
 }
 
@@ -719,6 +726,13 @@ footer {
   display: none;
 }
 
+#footer-nav a {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.82rem;
+  padding: 0.75rem 0.45rem;
+  transition: color 0.2s ease;
+}
+
 #footer-social {
   padding: 0.5rem 0;
   display: flex;
@@ -727,7 +741,7 @@ footer {
 }
 
 #footer-social a {
-  color: var(--color-light-gray);
+  color: rgba(255, 255, 255, 0.85);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -742,7 +756,9 @@ footer {
   position: absolute;
 }
 
-#footer-social a:hover {
+#footer-nav a:hover,
+#footer-social a:hover,
+.bg-dark-blue a:hover {
   color: #ffffff;
 }
 
@@ -871,17 +887,6 @@ footer {
     display: flex;
     flex-direction: row;
     gap: 1rem;
-  }
-
-  #footer-nav a {
-    color: var(--color-light-gray);
-    font-size: 0.82rem;
-    padding: 0.75rem 0.45rem;
-    transition: color 0.2s ease;
-  }
-
-  #footer-nav a:hover {
-    color: #ffffff;
   }
 }
 

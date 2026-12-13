@@ -88,7 +88,10 @@
                     </div>
 
                     <div id="header-main-photo">
-                        <img src="img/headshot.png" alt="Derrick Wiest" id="headshot-container" width="216" height="216" />
+                        <picture>
+                            <source srcset="img/headshot.webp" type="image/webp" />
+                            <img src="img/headshot.jpg" alt="Derrick Wiest" id="headshot-container" width="216" height="216" fetchpriority="high" />
+                        </picture>
                     </div>
                 </div>
 
@@ -123,13 +126,13 @@
 
                     <div data-component="tab-panel">
                         <div data-tabs role="tablist" aria-label="Projects">
-                            <button type="button" id="project-tab-1" data-tab="1" role="tab" aria-selected="true" aria-controls="project-panel-1">JukeRabbit</button>
-                            <button type="button" id="project-tab-2" data-tab="2" role="tab" aria-selected="false" aria-controls="project-panel-2">BoardJam</button>
-                            <button type="button" id="project-tab-3" data-tab="3" role="tab" aria-selected="false" aria-controls="project-panel-3">ts-tonal-mcp</button>
-                            <button type="button" id="project-tab-4" data-tab="4" role="tab" aria-selected="false" aria-controls="project-panel-4">hass-react</button>
-                            <button type="button" id="project-tab-5" data-tab="5" role="tab" aria-selected="false" aria-controls="project-panel-5">LD24xx Radar Tuner</button>
-                            <button type="button" id="project-tab-6" data-tab="6" role="tab" aria-selected="false" aria-controls="project-panel-6">Flippd</button>
-                            <button type="button" id="project-tab-7" data-tab="7" role="tab" aria-selected="false" aria-controls="project-panel-7">Bahía Pez Vela</button>
+                            <button type="button" id="project-tab-1" data-tab="1" data-tab-slug="jukerabbit" role="tab" aria-selected="true" aria-controls="project-panel-1">JukeRabbit</button>
+                            <button type="button" id="project-tab-2" data-tab="2" data-tab-slug="boardjam" role="tab" aria-selected="false" aria-controls="project-panel-2">BoardJam</button>
+                            <button type="button" id="project-tab-3" data-tab="3" data-tab-slug="ts-tonal-mcp" role="tab" aria-selected="false" aria-controls="project-panel-3">ts-tonal-mcp</button>
+                            <button type="button" id="project-tab-4" data-tab="4" data-tab-slug="hass-react" role="tab" aria-selected="false" aria-controls="project-panel-4">hass-react</button>
+                            <button type="button" id="project-tab-5" data-tab="5" data-tab-slug="ld24xx-radar-tuner" role="tab" aria-selected="false" aria-controls="project-panel-5">LD24xx Radar Tuner</button>
+                            <button type="button" id="project-tab-6" data-tab="6" data-tab-slug="flippd" role="tab" aria-selected="false" aria-controls="project-panel-6">Flippd</button>
+                            <button type="button" id="project-tab-7" data-tab="7" data-tab-slug="bahia-pez-vela" role="tab" aria-selected="false" aria-controls="project-panel-7">Bahía Pez Vela</button>
                         </div>
 
                         <div data-tab-contents>
@@ -326,6 +329,11 @@
                                     <div class="project-footer">
                                         <a class="project-cta" href="https://apps.apple.com/us/app/ld24xx-radar-tuner/id6792838778" target="_blank" rel="noopener noreferrer">
                                             View on the App Store
+                                            <span aria-hidden="true">↗</span>
+                                            <span class="sr-only"> (opens in a new tab)</span>
+                                        </a>
+                                        <a class="project-cta" href="https://play.google.com/store/apps/details?id=digital.wiest.radartuner" target="_blank" rel="noopener noreferrer">
+                                            View on Google Play
                                             <span aria-hidden="true">↗</span>
                                             <span class="sr-only"> (opens in a new tab)</span>
                                         </a>
@@ -664,7 +672,7 @@
                                 <li>CSS3</li>
                                 <li>Accessibility (WCAG)</li>
                                 <li>Playwright</li>
-                                <li>Jest / Testing Library</li>
+                                <li>Vitest / Jest / Testing Library</li>
                             </ul>
                         </div>
 
@@ -728,6 +736,7 @@
 
                     <form class="bg-white" action="https://api.web3forms.com/submit" method="post">
                         <input type="hidden" name="access_key" value="28683c12-4770-4cc2-aa82-bf220676c336" />
+                        <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
                         <div class="field">
                             <label for="contact-name">Name</label>
                             <input type="text" id="contact-name" name="name" autocomplete="name" required />
